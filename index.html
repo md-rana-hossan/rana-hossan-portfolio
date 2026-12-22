@@ -118,31 +118,33 @@
     .contact-box h4 { color: #4cc9f0; margin-bottom: 8px; font-size: 18px; }
     .contact-box p, .contact-box a { color: #dce5f1; font-size: 16px; word-break: break-word; }
 
-    /* CV Upload Section */
+    /* CV Download Section */
     .cv-section {
       background: linear-gradient(135deg, #0d1728 0%, #132238 100%);
       padding: 70px 0;
       text-align: center;
     }
     .cv-container {
-      max-width: 700px; margin: 0 auto; background: #0a1320;
+      max-width: 800px; margin: 0 auto; background: #0a1320;
       border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 40px;
     }
-    .cv-title { font-size: 36px; margin-bottom: 15px; }
-    .cv-desc { color: #a9b4c2; margin-bottom: 30px; }
-    .btn-download {
-      display: inline-block; background: #00c6ff; color: white; padding: 14px 30px;
-      border-radius: 12px; font-weight: bold; margin: 0 10px 20px;
-      transition: 0.3s; box-shadow: 0 8px 20px rgba(0,198,255,0.2);
+    .cv-title { font-size: 36px; margin-bottom: 15px; color: #ffffff; }
+    .cv-desc { color: #a9b4c2; margin-bottom: 30px; font-size: 18px; }
+    .cv-buttons {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;
     }
-    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(0,198,255,0.3); }
-    .btn-upload { display: inline-block; background: #8a5cff; color: white; padding: 14px 30px;
-      border-radius: 12px; font-weight: bold; margin: 0 10px 20px;
-      transition: 0.3s; box-shadow: 0 8px 20px rgba(138,92,255,0.2); }
-    .btn-upload:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(138,92,255,0.3); }
-
-    /* Hidden file input */
-    #cv-upload { display: none; }
+    .btn-cv {
+      display: inline-block; padding: 16px 32px; border-radius: 14px; font-weight: bold;
+      transition: 0.3s; box-shadow: 0 8px 20px rgba(0,0,0,0.25); font-size: 18px;
+    }
+    .btn-pdf {
+      background: #e74c3c; color: white;
+    }
+    .btn-pdf:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(231,76,60,0.35); }
+    .btn-word {
+      background: #3498db; color: white;
+    }
+    .btn-word:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(52,152,219,0.35); }
 
     footer {
       text-align: center; padding: 30px 20px;
@@ -166,7 +168,8 @@
       .section-title { font-size: 30px; }
       .btn { width: 100%; text-align: center; }
       .cv-container { padding: 25px; }
-      .btn-download, .btn-upload { width: 100%; margin: 10px 0; }
+      .cv-buttons { flex-direction: column; }
+      .btn-cv { width: 100%; }
     }
   </style>
 </head>
@@ -320,7 +323,7 @@
         </div>
         <div class="timeline-item">
           <h3>Junior Executive (Marketing Dept.) — Jessore IT</h3>
-          <span>01 Jun 2019 – 30 Nov 2020</h3>
+          <span>01 Jun 2019 – 30 Nov 2020</span>
           <ul>
             <li>Led client outreach, IT service promotion, and technical proposal support during an 18-month tenure.</li>
           </ul>
@@ -357,27 +360,25 @@
     </div>
   </section>
 
-  <!-- CV Upload & Download Section -->
+  <!-- CV Download Section -->
   <section id="cv" class="cv-section">
     <div class="container cv-container">
-      <h2 class="cv-title">Download & Upload Your CV</h2>
+      <h2 class="cv-title">Download My CV</h2>
       <p class="cv-desc">
-        Get my latest professional CV in PDF format. You can also upload your updated CV here for review.
+        Get my latest professional CV in PDF or Word format — ready for job applications.
       </p>
 
-      <!-- Download Button -->
-      <a href="https://github.com/yourgithub/your-repo/raw/main/MD_Rana_Hossan_CV.pdf" class="btn btn-download" target="_blank">
-        📄 Download CV (PDF)
-      </a>
-
-      <!-- Upload Button & Hidden Input -->
-      <label for="cv-upload" class="btn btn-upload">
-        📤 Upload Word/PDF CV
-      </label>
-      <input type="file" id="cv-upload" accept=".pdf,.doc,.docx" />
+      <div class="cv-buttons">
+        <a href="https://yourgithub.github.io/your-repo/MD_Rana_Hossan_PDF_CV.pdf" class="btn-cv btn-pdf" target="_blank">
+          📄 Download PDF CV
+        </a>
+        <a href="https://yourgithub.github.io/your-repo/MD_Rana_Hossan_Word_CV.docx" class="btn-cv btn-word" target="_blank">
+          📝 Download Word CV
+        </a>
+      </div>
 
       <p style="color: #8ea3bd; font-size: 14px; margin-top: 15px;">
-        📝 Note: Your uploaded file will be available in your GitHub repository for download.
+        🔗 উপরের লিংকগুলো কাজ করবে যতক্ষণ না তুমি GitHub-এ এই ফাইলগুলো আপলোড করো।
       </p>
     </div>
   </section>
@@ -408,16 +409,6 @@
   <footer>
     <p>© 2026 MD. RANA HOSSAN. All Rights Reserved.</p>
   </footer>
-
-  <!-- JavaScript for file upload (client-side only demo) -->
-  <script>
-    document.getElementById('cv-upload').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        alert(`File selected: ${file.name}\n\nTo upload to GitHub:\n1. Go to your repo on GitHub\n2. Click "Add file → Upload files"\n3. Select this file and commit`);
-      }
-    });
-  </script>
 
 </body>
 </html>
