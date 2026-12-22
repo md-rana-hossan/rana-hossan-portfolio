@@ -3,51 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MD. RANA HOSSAN</title>
+  <title>MD. RANA HOSSAN - CV</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 40px 20px;
-      background-color: #f9f9f9;
-    }
-    .container {
-      max-width: 600px;
-      margin: auto;
-      background: white;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #333;
-      margin-bottom: 20px;
-    }
-    h1 {
-      color: #333;
-      margin-top: 0;
-    }
-    p {
-      color: #555;
-      font-size: 16px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header { text-align: center; margin-bottom: 30px; }
+    .header img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid #007BFF; margin-bottom: 15px; }
+    .header h1 { font-size: 2.2rem; color: #111; margin-bottom: 5px; text-transform: uppercase; }
+    .header .title { color: #007BFF; font-weight: 600; font-size: 1.2rem; margin-bottom: 15px; }
+    .contact { font-size: 0.95rem; color: #555; margin-bottom: 10px; line-height: 1.5; }
+    .contact a { color: #007BFF; text-decoration: none; }
+    section { margin-bottom: 30px; }
+    section h2 { font-size: 1.4rem; color: #007BFF; border-bottom: 2px solid #007BFF; padding-bottom: 5px; margin-bottom: 15px; }
+    .item { margin-bottom: 18px; }
+    .item h3 { font-weight: 700; font-size: 1.1rem; color: #222; }
+    .item .sub { color: #666; font-size: 0.95rem; margin-bottom: 4px; }
+    .item p { margin-top: 5px; text-align: justify; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .skill-box h4 { font-size: 1rem; color: #222; margin-bottom: 8px; }
+    .skill-list { list-style: none; padding-left: 0; }
+    .skill-list li { padding: 4px 0; border-bottom: 1px solid #eee; }
+    .cert-list li { margin-bottom: 8px; }
+    footer { text-align: center; margin-top: 30px; font-size: 0.85rem; color: #777; border-top: 1px solid #eee; padding-top: 15px; }
+    @media (max-width: 600px) {
+      .container { padding: 20px; }
+      .header img { width: 110px; height: 110px; }
+      .header h1 { font-size: 1.6rem; }
+      .skills-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <!-- এখানে তোমার ছবি যোগ করা হয়েছে -->
-    <img src="rana%20photo.jpg" alt="MD. RANA HOSSAN">
-    
-    <h1>MD. RANA HOSSAN</h1>
-    <p>Web Developer | Student</p>
-    <p>Email: rana@example.com</p>
-    <p>Phone: +880 XXX-XXXXXXX</p>
+    <!-- Header: Photo + Name + Contact -->
+    <div class="header">
+      <img src="rana%20photo.jpg" alt="MD. RANA HOSSAN">
+      <h1>MD. RANA HOSSAN</h1>
+      <p class="title">IT Operations & Enterprise Database Support Specialist</p>
+      <div class="contact">
+        📍 Ring Road 01, Adabar, Dhaka-1207<br>
+        📱 +880 1759-178202 | 📧 <a href="mailto:mdranahossan23@gmail.com">mdranahossan23@gmail.com</a><br>
+        🔗 <a href="https://linkedin.com/in/rana-hossan" target="_blank">linkedin.com/in/rana-hossan</a>
+      </div>
+    </div>
+
+    <!-- Professional Summary -->
+    <section>
+      <h2>Professional Summary</h2>
+      <p>Results-driven IT Professional with 7+ years of experience in enterprise database administration, nationwide branch application support, digital marketing, and UI/UX design. Currently serving as First Program Officer (IT) at UDDIPAN, ensuring high-availability database operations across branch networks.</p>
+    </section>
+
+    <!-- Core Competencies & Technical Skills -->
+    <section>
+      <h2>Core Competencies & Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h4>Database & Enterprise IT</h4>
+          <ul class="skill-list">
+            <li>Database Administration</li>
+            <li>Core Application Support</li>
+            <li>Multi-Branch Troubleshooting</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h4>Networking & Hardware</h4>
+          <ul class="skill-list">
+            <li>Network Infrastructure Basics</li>
+            <li>LAN/WAN Troubleshooting</li>
+            <li>System Maintenance & Diagnostics</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h4>Marketing & Office Suite</h4>
+          <ul class="skill-list">
+            <li>Digital & Affiliate Marketing Operations</li>
+            <li>MS Office Suite (Advanced Excel, Word, PowerPoint)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section>
+      <h2>Professional Experience</h2>
+      <div class="item">
+        <h3>First Program Officer (IT) | UDDIPAN (Dhaka, Bangladesh)</h3>
+        <div class="sub">06 Nov 2021 – Present</div>
+        <ul>
+          <li>Manage enterprise database administration and core application support across nationwide branch offices for uninterrupted operations.</li>
+          <li>Diagnose and resolve critical database discrepancies, software bugs, and branch-level system issues within strict SLAs.</li>
+          <li>Ensure data integrity, routine database maintenance, and support branch teams with operational reporting and upgrades.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Digital Marketer (Affiliate Dept.) | Ongsho Limited (Bangladesh)</h3>
+        <div class="sub">16 Jan 2021 – 23 Oct 2021</div>
+        <ul>
+          <li>Executed and optimized digital marketing and affiliate campaigns to drive customer acquisition, partner engagement, and conversions.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Junior Executive (Marketing Dept.) | Jessore IT (SHSTP, Jashore)</h3>
+        <div class="sub">01 Jun 2019 – 30 Nov 2020</div>
+        <ul>
+          <li>Led client outreach, IT service promotion, and technical proposals over an 18-month tenure.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Academic Qualifications -->
+    <section>
+      <h2>Academic Qualifications</h2>
+      <div class="item">
+        <h3>Bachelor of Science (B.Sc.) in Computer Science & Engineering</h3>
+        <div class="sub">Undergraduate Program (Running)</div>
+      </div>
+      <div class="item">
+        <h3>Diploma in Engineering (2015)</h3>
+        <div class="sub">Jessore Polytechnic Institute (BTEB) — Telecommunication Technology</div>
+        <p>CGPA: 3.14 / 4.00</p>
+      </div>
+      <div class="item">
+        <h3>Secondary School Certificate (2011)</h3>
+        <div class="sub">Mashimnagar Secondary School (Jessore) — Science</div>
+        <p>GPA: 4.44 / 5.00</p>
+      </div>
+    </section>
+
+    <!-- Certification & Personal Details -->
+    <section>
+      <h2>Certification & Personal Details</h2>
+      <ul class="cert-list">
+        <li><strong>Graphics Design & UI/UX Certification:</strong> JCF Technical Institute, Jashore (PKSF / SEIP, Ministry of Finance) | Feb – May 2019.</li>
+        <li><strong>Personal Info:</strong> DOB: 01 Jan 1997 | Blood Group: AB+ | NID: 9124338139 | Permanent: Monirampur, Jashore.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Declaration: I hereby declare that all information stated above is true and accurate to the best of my knowledge.<br>
+      <br>
+      _______________________<br>
+      MD. RANA HOSSAN
+    </footer>
   </div>
 
 </body>
