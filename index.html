@@ -3,25 +3,563 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name - Portfolio</title>
+  <title>MD. RANA HOSSAN | Portfolio</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background:#0b1220; color:#fff; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
-    .card { background:#111a2e; padding: 30px; border-radius: 14px; }
-    h1 { margin-top: 0; }
-    a { color: #7dd3fc; text-decoration: none; }
-    .btn { display:inline-block; margin-top: 18px; padding: 10px 16px; background:#2563eb; border-radius: 10px; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1120;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    header {
+      background: rgba(11, 17, 32, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #60a5fa;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #d1d5db;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #60a5fa;
+    }
+
+    .hero {
+      padding: 70px 0 40px;
+      background: linear-gradient(135deg, #0b1120, #111827, #172554);
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text h3 {
+      color: #93c5fd;
+      font-size: 18px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .hero-text h2 {
+      font-size: 24px;
+      color: #a78bfa;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .hero-text p {
+      color: #cbd5e1;
+      font-size: 16px;
+      margin-bottom: 28px;
+      max-width: 700px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-outline {
+      border: 1px solid #60a5fa;
+      color: #60a5fa;
+    }
+
+    .btn-outline:hover {
+      background: #60a5fa;
+      color: #0b1120;
+    }
+
+    .hero-image {
+      text-align: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 330px;
+      border-radius: 20px;
+      border: 4px solid rgba(255,255,255,0.08);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+      background: #fff;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: 30px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 35px;
+      font-size: 15px;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    .about p {
+      color: #d1d5db;
+      font-size: 16px;
+      text-align: justify;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 25px;
+    }
+
+    .info-item {
+      background: #0f172a;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.05);
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    .info-item strong {
+      color: #ffffff;
+    }
+
+    .skills-grid,
+    .exp-grid,
+    .edu-grid,
+    .cert-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .skill-box {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .skill-box h3 {
+      color: #93c5fd;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .skill-box ul {
+      padding-left: 18px;
+      color: #d1d5db;
+    }
+
+    .skill-box li {
+      margin-bottom: 8px;
+    }
+
+    .exp-item, .edu-item, .cert-item {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .exp-item h3, .edu-item h3, .cert-item h3 {
+      color: #ffffff;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .exp-item h4, .edu-item h4, .cert-item h4 {
+      color: #93c5fd;
+      font-size: 15px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .date {
+      color: #a78bfa;
+      font-size: 14px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .exp-item ul {
+      padding-left: 18px;
+      color: #d1d5db;
+    }
+
+    .exp-item li {
+      margin-bottom: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .contact-box {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .contact-box h3 {
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p, .contact-box a {
+      color: #cbd5e1;
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    footer {
+      background: #08101d;
+      text-align: center;
+      padding: 25px 15px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    @media (max-width: 900px) {
+      .hero-wrap,
+      .skills-grid,
+      .contact-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+
+      .hero-text h2 {
+        font-size: 20px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1>Hello! I’m Your Name 👋</h1>
-      <p>This is my portfolio website.</p>
-      <p><b>Skills:</b> HTML, CSS, JavaScript</p>
-      <a class="btn" href="#">View Projects</a>
-      <p style="margin-top:25px; opacity:.8;">Contact: yourmail@gmail.com</p>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">MD. RANA HOSSAN</div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certification">Certification</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-wrap">
+      <div class="hero-text">
+        <h3>Hello, I'm</h3>
+        <h1>MD. RANA HOSSAN</h1>
+        <h2>IT Operations & Enterprise Database Support Specialist</h2>
+        <p>
+          Results-driven IT Professional with 7+ years of experience in enterprise database administration,
+          nationwide branch application support, digital marketing, and UI/UX design. Currently serving as
+          First Program Officer (IT) at UDDIPAN, ensuring high-availability database operations across branch networks.
+        </p>
+        <div class="hero-btns">
+          <a href="mailto:mdranahossan23@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="#contact" class="btn btn-outline">Contact Info</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="rana.jpg" alt="MD. RANA HOSSAN">
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Professional summary and personal information</p>
+
+      <div class="card">
+        <p>
+          I am an experienced IT professional specializing in enterprise database support, branch application operations,
+          troubleshooting, and business continuity support. I have practical experience in database administration,
+          core application support, digital marketing, affiliate operations, and UI/UX-related creative work.
+          I am committed to maintaining reliable IT operations, solving technical issues efficiently, and supporting
+          organizational growth through technology.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-item"><strong>Address:</strong> Ring Road 01, Adabar, Dhaka-1207</div>
+          <div class="info-item"><strong>Phone:</strong> +880 1759-178202</div>
+          <div class="info-item"><strong>Email:</strong> mdranahossan23@gmail.com</div>
+          <div class="info-item"><strong>LinkedIn:</strong> linkedin.com/in/rana-hossan</div>
+          <div class="info-item"><strong>Date of Birth:</strong> 01 Jan 1997</div>
+          <div class="info-item"><strong>Blood Group:</strong> AB+</div>
+          <div class="info-item"><strong>Permanent Address:</strong> Monirampur, Jashore</div>
+          <div class="info-item"><strong>Nationality:</strong> Bangladeshi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Core Competencies & Technical Skills</h2>
+      <p class="section-subtitle">Key areas of expertise and professional capability</p>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Database & Enterprise IT</h3>
+          <ul>
+            <li>Database Administration</li>
+            <li>Core Application Support</li>
+            <li>Multi-Branch Troubleshooting</li>
+            <li>Data Integrity & Maintenance</li>
+            <li>Operational Reporting Support</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3>Networking & Hardware</h3>
+          <ul>
+            <li>Network Infrastructure Basics</li>
+            <li>LAN/WAN Troubleshooting</li>
+            <li>System Maintenance</li>
+            <li>Hardware Diagnostics</li>
+            <li>Branch-Level IT Support</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3>Marketing & Office Suite</h3>
+          <ul>
+            <li>Digital Marketing Operations</li>
+            <li>Affiliate Marketing Support</li>
+            <li>Advanced Excel</li>
+            <li>MS Word & PowerPoint</li>
+            <li>Graphics Design & UI/UX Basics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-subtitle">Career journey and responsibilities</p>
+
+      <div class="exp-grid">
+        <div class="exp-item">
+          <h3>First Program Officer (IT)</h3>
+          <h4>UDDIPAN | Dhaka, Bangladesh</h4>
+          <span class="date">06 Nov 2021 – Present</span>
+          <ul>
+            <li>Manage enterprise database administration and core application support across nationwide branch offices for uninterrupted operations.</li>
+            <li>Diagnose and resolve critical database discrepancies, software bugs, and branch-level system issues within strict SLAs.</li>
+            <li>Ensure data integrity, routine database maintenance, and support branch teams with operational reporting and upgrades.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <h3>Digital Marketer (Affiliate Dept.)</h3>
+          <h4>Ongsho Limited | Bangladesh</h4>
+          <span class="date">16 Jan 2021 – 23 Oct 2021</span>
+          <ul>
+            <li>Executed and optimized digital marketing and affiliate campaigns to drive customer acquisition, partner engagement, and conversions.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <h3>Junior Executive (Marketing Dept.)</h3>
+          <h4>Jessore IT (SHSTP, Jashore)</h4>
+          <span class="date">01 Jun 2019 – 30 Nov 2020</span>
+          <ul>
+            <li>Led client outreach, IT service promotion, and technical proposals over an 18-month tenure.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Academic Qualifications</h2>
+      <p class="section-subtitle">Educational background and academic record</p>
+
+      <div class="edu-grid">
+        <div class="edu-item">
+          <h3>Bachelor of Science (B.Sc.)</h3>
+          <h4>Undergraduate Program (Running)</h4>
+          <span class="date">Major: Computer Science & Engineering (CSE)</span>
+          <p>Status: Ongoing</p>
+        </div>
+
+        <div class="edu-item">
+          <h3>Diploma in Engineering (2015)</h3>
+          <h4>Jessore Polytechnic Institute (BTEB)</h4>
+          <span class="date">Major: Telecommunication Technology</span>
+          <p>CGPA: 3.14 / 4.00</p>
+        </div>
+
+        <div class="edu-item">
+          <h3>Secondary School Certificate (2011)</h3>
+          <h4>Mashimnagar Secondary School, Jessore</h4>
+          <span class="date">Group: Science</span>
+          <p>GPA: 4.44 / 5.00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certification">
+    <div class="container">
+      <h2 class="section-title">Certification</h2>
+      <p class="section-subtitle">Training and professional development</p>
+
+      <div class="cert-grid">
+        <div class="cert-item">
+          <h3>Graphics Design & UI/UX Certification</h3>
+          <h4>JCF Technical Institute, Jashore</h4>
+          <span class="date">PKSF / SEIP, Ministry of Finance | Feb – May 2019</span>
+          <p>
+            Completed certification focused on graphics design and UI/UX fundamentals,
+            enhancing creative and visual communication skills.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Information</h2>
+      <p class="section-subtitle">Get in touch with me</p>
+
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>Direct Contact</h3>
+          <p><strong>Phone:</strong> <a href="tel:+8801759178202">+880 1759-178202</a></p>
+          <p><strong>Email:</strong> <a href="mailto:mdranahossan23@gmail.com">mdranahossan23@gmail.com</a></p>
+          <p><strong>Address:</strong> Ring Road 01, Adabar, Dhaka-1207</p>
+        </div>
+
+        <div class="contact-box">
+          <h3>Professional Profile</h3>
+          <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/rana-hossan" target="_blank">linkedin.com/in/rana-hossan</a></p>
+          <p><strong>Current Role:</strong> First Program Officer (IT), UDDIPAN</p>
+          <p><strong>Specialization:</strong> Enterprise Database Support, IT Operations, Application Support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MD. RANA HOSSAN. All Rights Reserved.</p>
+  </footer>
+
 </body>
 </html>
